@@ -1,0 +1,1583 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Winter Journeys — 26.12.2026 – 09.01.2027</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Cormorant Garamond & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            velvet: '#0b0710',
+            plum: '#160f20',
+            champagne: '#f3cfa0',
+            roseblush: '#f2a6b8',
+            rosegold: '#e798ad',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      background: radial-gradient(circle at 20% 8%, #1d1229 0%, #100b19 52%, #09060e 100%);
+      color: #f8f3f9;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      min-height: 100vh;
+    }
+
+    /* Ambient Snowfall & Starlight Canvas */
+    #ambientCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Soft Romantic Ambient Glow Orbs */
+    .ambient-orb-1 {
+      position: fixed;
+      top: -10%;
+      left: -8%;
+      width: 48vw;
+      height: 48vw;
+      max-width: 520px;
+      max-height: 520px;
+      background: radial-gradient(circle, rgba(242, 166, 184, 0.14) 0%, rgba(242, 166, 184, 0) 70%);
+      filter: blur(42px);
+      pointer-events: none;
+      z-index: 0;
+      animation: floatOrb 15s ease-in-out infinite alternate;
+    }
+
+    .ambient-orb-2 {
+      position: fixed;
+      bottom: -12%;
+      right: -10%;
+      width: 52vw;
+      height: 52vw;
+      max-width: 580px;
+      max-height: 580px;
+      background: radial-gradient(circle, rgba(243, 207, 160, 0.13) 0%, rgba(243, 207, 160, 0) 70%);
+      filter: blur(48px);
+      pointer-events: none;
+      z-index: 0;
+      animation: floatOrb 18s ease-in-out infinite alternate-reverse;
+    }
+
+    @keyframes floatOrb {
+      0% { transform: translate(0px, 0px) scale(1); }
+      100% { transform: translate(22px, -20px) scale(1.06); }
+    }
+
+    /* Hide Scrollbars on Left Rail & Modal */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Clean 2-Column Mobile-First Grid (No Nested Scroll Traps) */
+    .app-grid {
+      display: grid;
+      grid-template-columns: 64px minmax(0, 1fr);
+      align-items: start;
+      gap: 0.65rem;
+      width: 100%;
+      max-width: 44rem;
+      margin: 0 auto;
+      padding: 0 0.55rem;
+    }
+
+    @media (min-width: 640px) {
+      .app-grid {
+        grid-template-columns: 76px minmax(0, 1fr);
+        gap: 1rem;
+        padding: 0 1rem;
+      }
+    }
+
+    /* Sticky Left Navigation Rail */
+    .left-rail {
+      position: sticky;
+      top: 58px;
+      max-height: calc(100vh - 58px);
+      overflow-y: auto;
+      padding: 0.75rem 0.35rem 2rem 0;
+      border-right: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    /* Left Rail Date Button */
+    .rail-btn {
+      width: 100%;
+      border-radius: 0.85rem;
+      padding: 0.45rem 0.25rem;
+      text-align: center;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.03);
+      color: rgba(255, 255, 255, 0.68);
+      transition: transform 0.22s ease, background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease, box-shadow 0.22s ease;
+      cursor: pointer;
+    }
+
+    .rail-btn:active {
+      transform: scale(0.95);
+    }
+
+    /* Subtle Champagne/Rose-Gold Border Glow on 05.01 (No Heart Icon) */
+    .rail-btn.is-anniversary-btn {
+      border-color: rgba(242, 166, 184, 0.55);
+      background: linear-gradient(145deg, rgba(242, 166, 184, 0.14), rgba(243, 207, 160, 0.11));
+      color: #f3cfa0;
+      box-shadow: 0 0 14px rgba(242, 166, 184, 0.22), inset 0 0 8px rgba(243, 207, 160, 0.14);
+    }
+
+    .rail-btn.is-active {
+      background: linear-gradient(145deg, rgba(243, 207, 160, 0.22), rgba(242, 166, 184, 0.2));
+      border-color: rgba(243, 207, 160, 0.85);
+      color: #fff6ec;
+      transform: scale(1.04);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45), 0 0 14px rgba(243, 207, 160, 0.26);
+    }
+
+    .rail-btn.is-anniversary-btn.is-active {
+      border-color: #f2a6b8;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5), 0 0 18px rgba(242, 166, 184, 0.42);
+    }
+
+    /* Vertical Cards Feed with Generous Bottom Padding (40vh) */
+    .cards-column {
+      display: flex;
+      flex-direction: column;
+      gap: 1.15rem;
+      padding-top: 18vh;
+      padding-bottom: 40vh;
+    }
+
+    /* Individual Day Card */
+    .day-card {
+      width: 100%;
+      background: rgba(24, 16, 36, 0.74);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(243, 207, 160, 0.15);
+      border-radius: 1.45rem;
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+      transform: scale(0.97);
+      opacity: 0.74;
+      transition:
+        transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.38s ease,
+        box-shadow 0.38s ease;
+    }
+
+    .day-card.is-active {
+      transform: scale(1);
+      opacity: 1;
+      border-color: rgba(243, 207, 160, 0.58);
+      box-shadow:
+        0 20px 46px -12px rgba(0, 0, 0, 0.75),
+        0 0 28px rgba(242, 166, 184, 0.18),
+        inset 0 1px 0 rgba(255, 255, 255, 0.15);
+    }
+
+    /* Special 05.01 Marriage Anniversary Card Frame */
+    .day-card.is-anniversary {
+      border: 1.5px solid rgba(242, 166, 184, 0.68);
+      background: linear-gradient(
+        155deg,
+        rgba(48, 20, 45, 0.84) 0%,
+        rgba(26, 15, 36, 0.84) 55%,
+        rgba(45, 29, 24, 0.84) 100%
+      );
+    }
+
+    .day-card.is-anniversary.is-active {
+      border-color: #f2a6b8;
+      box-shadow:
+        0 24px 56px -10px rgba(0, 0, 0, 0.82),
+        0 0 42px rgba(242, 166, 184, 0.36),
+        0 0 20px rgba(243, 207, 160, 0.25),
+        inset 0 1px 1px rgba(255, 234, 240, 0.3);
+    }
+
+    .anniversary-shimmer {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        115deg,
+        transparent 22%,
+        rgba(243, 207, 160, 0.12) 46%,
+        rgba(242, 166, 184, 0.18) 52%,
+        transparent 76%
+      );
+      background-size: 220% 220%;
+      animation: shimmerSweep 5.2s ease-in-out infinite;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    @keyframes shimmerSweep {
+      0% { background-position: 130% 0%; }
+      50% { background-position: -30% 100%; }
+      100% { background-position: 130% 0%; }
+    }
+
+    .card-hero-img {
+      transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .day-card.is-active .card-hero-img {
+      transform: scale(1.04);
+    }
+
+    /* Bottom-Sheet / Modal (display: none when closed so it NEVER blocks scrolling) */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      align-items: flex-end;
+      justify-content: center;
+      background: rgba(5, 3, 9, 0.82);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      opacity: 0;
+      transition: opacity 0.28s ease;
+    }
+
+    @media (min-width: 640px) {
+      .modal-backdrop {
+        align-items: center;
+        padding: 1rem;
+      }
+    }
+
+    .modal-backdrop.is-visible {
+      display: flex;
+    }
+
+    .modal-backdrop.is-open {
+      opacity: 1;
+    }
+
+    .modal-panel {
+      width: 100%;
+      max-width: 42rem;
+      max-height: 91vh;
+      overflow-y: auto;
+      background: #140d1e;
+      border-top: 1px solid rgba(243, 207, 160, 0.32);
+      border-radius: 1.65rem 1.65rem 0 0;
+      box-shadow: 0 -14px 48px rgba(0, 0, 0, 0.85);
+      transform: translateY(36px);
+      opacity: 0;
+      transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+    }
+
+    @media (min-width: 640px) {
+      .modal-panel {
+        max-height: 88vh;
+        border: 1px solid rgba(243, 207, 160, 0.32);
+        border-radius: 1.65rem;
+        transform: translateY(20px) scale(0.98);
+      }
+    }
+
+    .modal-backdrop.is-open .modal-panel {
+      transform: translateY(0) scale(1);
+      opacity: 1;
+    }
+
+    /* Staggered Reveal inside Modal */
+    .stagger-item {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    .modal-backdrop.is-open .stagger-item {
+      animation: fadeUpStagger 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .modal-backdrop.is-open .stagger-1 { animation-delay: 0.05s; }
+    .modal-backdrop.is-open .stagger-2 { animation-delay: 0.11s; }
+    .modal-backdrop.is-open .stagger-3 { animation-delay: 0.17s; }
+    .modal-backdrop.is-open .stagger-4 { animation-delay: 0.23s; }
+
+    @keyframes fadeUpStagger {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Romantic Gradient Typography */
+    .text-romantic-gradient {
+      background: linear-gradient(120deg, #fff6ec 0%, #f3cfa0 48%, #f2a6b8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+  </style>
+</head>
+
+<body class="antialiased selection:bg-roseblush/30 selection:text-champagne">
+  <!-- Ambient Starlight & Gentle Snowfall Canvas -->
+  <canvas id="ambientCanvas"></canvas>
+  <div class="ambient-orb-1"></div>
+  <div class="ambient-orb-2"></div>
+
+  <!-- Sticky Top Header -->
+  <header class="sticky top-0 z-30 w-full bg-[#0b0710]/88 backdrop-blur-xl border-b border-white/10 px-4 py-2.5">
+    <div class="max-w-[44rem] mx-auto flex items-center justify-between gap-3">
+      <h1 class="font-display italic font-bold text-2xl sm:text-3xl tracking-tight text-romantic-gradient leading-none">
+        Winter Journeys
+      </h1>
+      <span class="text-xs sm:text-sm font-medium tracking-wide text-champagne/90 bg-white/[0.05] border border-champagne/25 px-3 py-1 rounded-full shrink-0">
+        26.12.2026 – 09.01.2027
+      </span>
+    </div>
+  </header>
+
+  <!-- 2-Column Mobile-First Vertical Grid -->
+  <div class="relative z-10 app-grid">
+    <!-- Sticky Left Vertical Navigation Rail -->
+    <aside aria-label="Trip Dates" class="left-rail no-scrollbar">
+      <div id="leftRailList" class="flex flex-col gap-1.5">
+        <!-- 15 Date Buttons injected via JS -->
+      </div>
+    </aside>
+
+    <!-- Right Vertical Scrolling Column of Day Cards -->
+    <main class="min-w-0">
+      <div id="cardsColumn" class="cards-column">
+        <!-- 15 Day Cards injected via JS -->
+      </div>
+
+      <footer class="pb-12 text-center text-[11px] text-white/50 px-2 leading-relaxed">
+        In <span class="text-white/80 font-medium">DB Navigator</span>, select
+        <span class="text-champagne/90 font-medium">“Only local transport (Nur Nahverkehr)”</span>
+        for 100% Deutschlandticket coverage.
+      </footer>
+    </main>
+  </div>
+
+  <!-- Tap-to-Open Bottom-Sheet / Detail Modal -->
+  <div
+    id="detailModal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalTitle"
+    class="modal-backdrop"
+  >
+    <div id="modalPanel" class="modal-panel no-scrollbar">
+      <!-- Sticky Sheet Controls -->
+      <div class="sticky top-0 z-30 flex items-center justify-between gap-2 px-4 py-3 bg-[#140d1e]/92 backdrop-blur-xl border-b border-white/10">
+        <div class="flex items-center gap-1.5">
+          <button
+            id="modalPrevBtn"
+            type="button"
+            class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-champagne transition active:scale-95"
+          >
+            ← Prev
+          </button>
+          <span id="modalStepLabel" class="text-[11px] font-medium text-white/65 px-2">
+            Day 1 of 15
+          </span>
+          <button
+            id="modalNextBtn"
+            type="button"
+            class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-champagne transition active:scale-95"
+          >
+            Next →
+          </button>
+        </div>
+
+        <button
+          id="closeModalBtn"
+          type="button"
+          aria-label="Close day details"
+          class="w-9 h-9 rounded-full bg-white/[0.08] hover:bg-white/[0.16] border border-white/15 text-white flex items-center justify-center text-sm font-bold transition active:scale-95"
+        >
+          ✕
+        </button>
+      </div>
+
+      <!-- Dynamic Day Content -->
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * Reliable fallback winter twilight SVG artwork generator so broken images never occur.
+     */
+    function buildFallbackSvg(title, subtitle, isAnniversary) {
+      const c1 = isAnniversary ? '#3b1536' : '#18142b';
+      const c2 = isAnniversary ? '#241129' : '#101b2e';
+      const accent = isAnniversary ? '#f2a6b8' : '#f3cfa0';
+      const safeTitle = String(title).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+      const safeSub = String(subtitle).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="900" height="520" viewBox="0 0 900 520">
+          <defs>
+            <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="${c1}"/>
+              <stop offset="100%" stop-color="${c2}"/>
+            </linearGradient>
+          </defs>
+          <rect width="900" height="520" fill="url(#bg)"/>
+          <circle cx="720" cy="120" r="88" fill="${accent}" fill-opacity="0.14"/>
+          <path d="M0 370 Q220 310 450 365 T900 345 L900 520 L0 520 Z" fill="#0b0710" fill-opacity="0.55"/>
+          <path d="M0 415 Q260 375 520 420 T900 400 L900 520 L0 520 Z" fill="${accent}" fill-opacity="0.12"/>
+          <text x="48" y="255" fill="${accent}" font-family="Georgia, serif" font-size="38" font-style="italic">${safeTitle}</text>
+          <text x="48" y="295" fill="#ffffff" fill-opacity="0.72" font-family="sans-serif" font-size="18">${safeSub}</text>
+        </svg>
+      `;
+      return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+    }
+
+    /**
+     * Complete 15-Day Winter Itinerary Data (26.12.2026 – 09.01.2027)
+     */
+    const ITINERARY_DAYS = [
+      {
+        dayNumber: 1,
+        isoDate: '2026-12-26',
+        shortDate: '26.12',
+        weekday: 'Sat',
+        fullDateLabel: 'Saturday, 26.12.2026',
+        title: 'Unterbacher See & Schloss Benrath',
+        region: 'Düsseldorf South — Lake & Park Walk',
+        type: 'trip',
+        durationBadge: '~25 min transit',
+        summary: 'Close-to-home shoreline loop through Eller Forst, lake viewpoints, and baroque palace gardens.',
+        image: 'https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=1000&q=80',
+        travel: {
+          lines: 'S-Bahn S6 + Bus 735 or Bus 789 (or U71/U83 to Benrath)',
+          duration: '~20–30 minutes one way from Düsseldorf Hbf',
+          ticketNote: '100% covered by your Deutschlandticket (VRR Zone A).',
+          holidayNote: '2nd Christmas Day (2. Weihnachtstag): Trains and buses run on a Saturday/holiday timetable—frequent and effortless right inside Düsseldorf.'
+        },
+        activities: [
+          {
+            name: 'Unterbacher See Shoreline & Eller Forst Loop',
+            detail: 'Brisk ~6 km flat perimeter walk past Panoramatreppe Unterbacher See and Sonneninsel surrounded by quiet winter woods.'
+          },
+          {
+            name: 'Aussichtsturm Elbsee & Schloss Benrath',
+            detail: 'Extend south toward the Elbsee bird-watching tower and stroll the baroque park of Schloss Benrath (open Sat 11:00–17:00).'
+          },
+          {
+            name: 'Winter Warmth Tip',
+            detail: 'Level lakeside paths stay well-drained in damp December weather; carry a thermos of spiced tea for the Panoramatreppe deck.'
+          }
+        ],
+        dining: [
+          {
+            name: 'Gastronomie Delic® "Strandcafé Ponton"',
+            hours: 'Sat 12:00 – 20:00',
+            notes: 'Lakeside terrace & cozy indoor seating right at Unterbacher See with warm vegetarian soups, flatbreads, and hot drinks.'
+          },
+          {
+            name: 'Bamiyan & Bollyfood Restaurant Düsseldorf',
+            hours: 'Sat 12:00 – 22:30',
+            notes: 'Rich Afghan & Indian vegetarian curries, paneer dishes, bolani, and fragrant saffron rice on the south side.'
+          },
+          {
+            name: 'To1980 Vegan — Pempelfort Düsseldorf',
+            hours: 'Sat 12:00 – 22:00',
+            notes: '100% plant-based Vietnamese street-food bowls, crispy spring rolls, and steaming pho for a warming evening meal.'
+          }
+        ]
+      },
+      {
+        dayNumber: 2,
+        isoDate: '2026-12-27',
+        shortDate: '27.12',
+        weekday: 'Sun',
+        fullDateLabel: 'Sunday, 27.12.2026',
+        title: 'Rest Day in Düsseldorf',
+        region: 'Sunday Holiday Schedule & Recovery',
+        type: 'rest',
+        durationBadge: 'Rest Day',
+        summary: 'Slow Sunday morning, cozy neighborhood café, and recovery while regional rail runs on lighter Sunday frequencies.',
+        image: 'https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=1000&q=80',
+        travel: {
+          lines: 'No regional rail needed — optional local Rheinbahn tram/walk',
+          duration: '0 min',
+          ticketNote: 'Deutschlandticket covers all Düsseldorf trams and buses if you step out.',
+          holidayNote: 'Sunday timetable: Regional trains and rural feeder buses run less frequently, and several museums/local spots close or shorten hours.'
+        },
+        activities: [
+          {
+            name: 'Unrushed Morning & Warm Drinks',
+            detail: 'Sleep in, enjoy a slow breakfast together, and rest your legs after Saturday’s lakeside circuit.'
+          },
+          {
+            name: 'Optional Rhine Promenade Stroll',
+            detail: 'If you crave fresh air, take a gentle 30-minute sunset walk along the Rheinuferpromenade without train transfers.'
+          }
+        ],
+        dining: [
+          {
+            name: 'Cozy Home Evening or Local Bakery Café',
+            hours: 'Flexible Sunday pace',
+            notes: 'Enjoy warm pastries, homemade soup, or a relaxed dinner near home before Monday’s Duisburg lakes excursion.'
+          }
+        ]
+      },
+      {
+        dayNumber: 3,
+        isoDate: '2026-12-28',
+        shortDate: '28.12',
+        weekday: 'Mon',
+        fullDateLabel: 'Monday, 28.12.2026',
+        title: 'Sechs-Seen-Platte',
+        region: 'Duisburg South — Connected Lakes & Viewpoint Tower',
+        type: 'trip',
+        durationBadge: '~40 min transit',
+        summary: 'Six interconnected woodland lakes, quiet pine trails, and panoramic views from Aussichtsturm 6-Seen-Platte.',
+        image: 'https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=1000&q=80',
+        travel: {
+          lines: 'S1 / RE1 / RE2 / RE5 / RE6 to Duisburg Hbf + Bus 934 or Bus 942',
+          duration: '~35–45 minutes one way from Düsseldorf Hbf',
+          ticketNote: 'Fully included in your Deutschlandticket (VRR).',
+          holidayNote: 'Regular Monday weekday timetable between Christmas and New Year—smooth, frequent regional connections.'
+        },
+        activities: [
+          {
+            name: 'Interconnected Six-Lakes Forest Walk',
+            detail: 'Link Wambachsee, Masurensee, Böllertsee, and Wolfssee along sheltered, tree-lined trails ideal for crisp winter weather.'
+          },
+          {
+            name: 'Aussichtsturm 6-Seen-Platte (Open 24h)',
+            detail: 'Climb the viewing tower on Wolfsberg for sweeping winter vistas across all six lakes and the surrounding forest canopy.'
+          },
+          {
+            name: 'Optional Evening Stop: Innenhafen or Tiger & Turtle',
+            detail: 'On your way back via Duisburg Hbf, stop by the illuminated Innenhafen waterfront or Tiger & Turtle sculpture (open 24h).'
+          }
+        ],
+        dining: [
+          {
+            name: 'La Casa Comer (Duisburg)',
+            hours: 'Mon 10:00 – 22:00',
+            notes: 'Inviting all-day dining in Duisburg with generous vegetarian Mediterranean plates, warm tapas, and fresh pastas.'
+          },
+          {
+            name: 'Veganland (Duisburg)',
+            hours: 'Mon 12:00 – 21:00',
+            notes: '100% vegan Çiğköfte wraps, stuffed grape leaves, lentil specialties, and fresh herb platters.'
+          },
+          {
+            name: 'LoLu (Duisburg)',
+            hours: 'Mon 11:00 – 21:00',
+            notes: 'Modern café-bistro serving hearty vegetarian bowls, seasonal tarts, and specialty coffee/tea.'
+          }
+        ]
+      },
+      {
+        dayNumber: 4,
+        isoDate: '2026-12-29',
+        shortDate: '29.12',
+        weekday: 'Tue',
+        fullDateLabel: 'Tuesday, 29.12.2026',
+        title: 'Krefeld',
+        region: 'Burg Linn Castle, Botanical Garden & City Stroll',
+        type: 'trip',
+        durationBadge: '~35 min transit',
+        summary: 'Historic moated Burg Linn castle, winter glasshouses at the Botanical Garden, and vibrant vegetarian dining.',
+        image: 'https://images.unsplash.com/photo-1585208798174-6cedd86e019a?auto=format&fit=crop&w=1000&q=80',
+        travel: {
+          lines: 'Direct RE42 or RE10 to Krefeld Hbf (or Rheinbahn U76 tram)',
+          duration: '~30–40 minutes one way from Düsseldorf',
+          ticketNote: '100% covered by your Deutschlandticket (VRR).',
+          holidayNote: 'Regular Tuesday schedule; note that Botanischer Garten closes at 15:00 in winter, so visit gardens early.'
+        },
+        activities: [
+          {
+            name: 'Museum Burg Linn & Moated Castle Grounds',
+            detail: 'Explore the medieval moated castle, hunting lodge, and tranquil castle park (open Tue–Sun 11:00–17:00).'
+          },
+          {
+            name: 'Botanischer Garten Krefeld',
+            detail: 'Stroll the winter garden paths and step inside the warm plant houses before 15:00 (open Mon–Thu 09:00–15:00).'
+          },
+          {
+            name: 'Johannesturm & Historic City Walk',
+            detail: 'Walk past Johannesturm and through Krefeld’s tree-lined boulevards before an early vegetarian dinner.'
+          }
+        ],
+        dining: [
+          {
+            name: 'Verbene — eat green',
+            hours: 'Tue–Thu 11:30 – 17:00',
+            notes: 'Creative, fresh plant-forward lunch spot—ideal for a warm midday meal between Burg Linn and afternoon sightseeing.'
+          },
+          {
+            name: 'Amule Lebanese Cuisine',
+            hours: 'Mon–Fri 12:00 – 20:00',
+            notes: 'Authentic Lebanese mezze, creamy hummus, falafel, grilled halloumi, and warm flatbreads.'
+          },
+          {
+            name: 'DIE FETTE BEETE (Krefeld)',
+            hours: 'Tue afternoon / evening',
+            notes: 'Beloved local vegetarian/vegan eatery known for colorful seasonal bowls, burgers, and homemade cakes.'
+          }
+        ]
+      },
+      {
+        dayNumber: 5,
+        isoDate: '2026-12-30',
+        shortDate: '30.12',
+        weekday: 'Wed',
+        fullDateLabel: 'Wednesday, 30.12.2026',
+        title: 'Halterner Stausee',
+        region: 'Reservoir, Talsperre Hullern & Westruper Heide',
+        type: 'trip',
+        durationBadge: '~65 min transit',
+        summary: 'Expansive reservoir shoreline, neighboring Talsperre Hullern, and sandy juniper heathland trails.',
+        image: 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1000&q=80',
+        travel: {
+          lines: 'Direct RE2 (Rhein-Haard-Express) or RE42 from Düsseldorf Hbf to Haltern am See',
+          duration: '~60–68 minutes one way (zero transfers)',
+          ticketNote: '100% covered by your Deutschlandticket (NRW-Tarif).',
+          holidayNote: 'Regular Wednesday schedule. Note: Seebad Haltern is closed for winter; stick to perimeter trails and Westufer Park.'
+        },
+        activities: [
+          {
+            name: 'Halterner Stausee & Talsperre Hullern Reservoir Walk',
+            detail: 'Follow the wide, flat paths linking Halterner Stausee, Westufer Park, and neighboring Talsperre Hullern for serene open-water views.'
+          },
+          {
+            name: 'Westruper Heide Winter Trail',
+            detail: 'Cross into the adjacent Westruper Heide nature reserve—sandy paths wind through evergreen junipers, birch trees, and winter heather.'
+          },
+          {
+            name: 'Winter Warmth Tip',
+            detail: 'Open reservoir embankments catch the breeze; pack windproof outer layers, gloves, and a warm hat.'
+          }
+        ],
+        dining: [
+          {
+            name: 'Lakeside Inn (Haltern am See)',
+            hours: 'Mon–Thu 09:00 – 22:30',
+            notes: 'Cozy wood-beamed lakeside restaurant right by the water offering vegetarian pastas, baked potatoes, and warm drinks.'
+          },
+          {
+            name: 'my Kawaii (Haltern am See)',
+            hours: 'Wed 12:00 – 15:00 & 17:30 – 22:00',
+            notes: 'Fresh vegetarian sushi rolls, edamame, gyoza, and steaming miso/ramen bowls in Haltern town.'
+          }
+        ]
+      },
+      {
+        dayNumber: 6,
+        isoDate: '2026-12-31',
+        shortDate: '31.12',
+        weekday: 'Thu',
+        fullDateLabel: 'Thursday, 31.12.2026',
+        title: "Rest Day — New Year's Eve",
+        region: 'Silvester Timetable Shift & Celebration in Düsseldorf',
+        type: 'rest',
+        durationBadge: 'New Year’s Eve',
+        summary: 'Relaxed daytime pace in Düsseldorf, special New Year’s Eve dinner, and midnight fireworks without late-night regional train stress.',
+        image: 'https://images.unsplash.com/photo-1467810563316-b5476525c0f9?auto=format&fit=crop&w=1000&q=80',
+        travel: {
+          lines: 'Stay local in Düsseldorf (Rheinbahn runs special Silvester service)',
+          duration: '0 min regional travel',
+          ticketNote: 'Deutschlandticket remains valid through 23:59 on 31.12.2026.',
+          holidayNote: 'New Year’s Eve (Silvester): Regional trains switch to Saturday-style schedules with evening gaps around midnight.'
+        },
+        activities: [
+          {
+            name: 'Daytime Rest & Festive Preparation',
+            detail: 'Keep the daytime unhurried—enjoy a relaxed walk through Hofgarten or Nordpark and prepare for the evening celebration.'
+          },
+          {
+            name: 'Midnight Toast Together',
+            detail: 'Ring in 2027 close to home without worrying about last regional connections.'
+          }
+        ],
+        dining: [
+          {
+            name: 'Pre-Booked Silvester Dinner or Festive Feast at Home',
+            hours: 'Reserve ahead if dining out',
+            notes: 'Many restaurants run special Silvester menus or close early on 31.12—book ahead or enjoy a candlelit vegetarian feast at home.'
+          }
+        ]
+      },
+      {
+        dayNumber: 7,
+        isoDate: '2027-01-01',
+        shortDate: '01.01',
+        weekday: 'Fri',
+        fullDateLabel: 'Friday, 01.01.2027',
+        title: "Rest Day — New Year's Day",
+        region: 'Public Holiday Schedule & Slow Morning',
+        type: 'rest',
+        durationBadge: 'New Year’s Day',
+        summary: 'Peaceful first morning of 2027 in Düsseldorf while nationwide public holiday timetables are in effect.',
+        image: 'https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=1000&q=80',
+        travel: {
+          lines: 'Rest Day in Düsseldorf — no regional trains',
+          duration: '0 min',
+          ticketNote: 'Reminder: Deutschlandticket monthly renewal adjusts to €66.80 starting 01.01.2027—verify your January pass is active in your app.',
+          holidayNote: 'Neujahr (Public Holiday): Trains and buses operate on Sunday/holiday timetables and many venues are closed.'
+        },
+        activities: [
+          {
+            name: 'Slow New Year’s Day Morning',
+            detail: 'Welcome 2027 with coffee, pastries, and a quiet afternoon stroll near home.'
+          },
+          {
+            name: 'Prep for Tomorrow’s Xanten Trip',
+            detail: 'Check Saturday 02.01 regional train connections to Xanten in DB Navigator.'
+          }
+        ],
+        dining: [
+          {
+            name: 'Relaxed Brunch & Cozy Evening In',
+            hours: 'All day',
+            notes: 'Enjoy New Year’s leftovers or a warm home-cooked meal while most local eateries take the holiday off.'
+          }
+        ]
+      },
+      {
+        dayNumber: 8,
+        isoDate: '2027-01-02',
+        shortDate: '02.01',
+        weekday: 'Sat',
+        fullDateLabel: 'Saturday, 02.01.2027',
+        title: 'Xantener Südsee & Roman Park',
+        region: 'Lower Rhine Lake & LVR Archaeological Park',
+        type: 'trip',
+        durationBadge: '~85 min transit',
+        summary: 'Wide Lower Rhine lake vistas at Xantener Südsee paired with ancient Roman ruins and medieval Marktplatz Xanten.',
+        image: 'https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1000&q=80',
+        travel: {
+          lines: 'RE19 / RE10 / RB31 via Duisburg or Moers to Xanten + short local walk/bus',
+          duration: '~1h 20m – 1h 30m one way from Düsseldorf Hbf',
+          ticketNote: '100% covered by your January 2027 Deutschlandticket.',
+          holidayNote: 'Regular Saturday schedule. Note: Naturbad Südsee is closed in winter, while shoreline paths and Roman Park are open.'
+        },
+        activities: [
+          {
+            name: 'Xantener Südsee & Nordsee Shoreline Walk',
+            detail: 'Take an invigorating winter walk along the wide open-water promenade of Xantener Südsee toward the harbor.'
+          },
+          {
+            name: 'LVR-Archäologischer Park Xanten & Römerpark',
+            detail: 'Explore Germany’s largest archaeological open-air museum with reconstructed Roman walls and amphitheater (open 10:00–16:00).'
+          },
+          {
+            name: 'Marktplatz Xanten & St. Viktor Cathedral',
+            detail: 'Finish with a stroll through Xanten’s historic square before dinner.'
+          }
+        ],
+        dining: [
+          {
+            name: 'Petersilchen Xanten',
+            hours: 'Sat 12:00 – 21:00',
+            notes: 'Dedicated vegetarian & organic-inspired restaurant in Xanten with seasonal winter dishes, soups, and homemade desserts.'
+          },
+          {
+            name: 'PAPA MI XANTEN Restaurant',
+            hours: 'Sat 11:00 – 22:00',
+            notes: 'Warm Asian fusion bowls, tofu curries, summer rolls, and steaming noodle soups.'
+          },
+          {
+            name: 'Freizeitzentrum Xanten Hafenrestaurant Plaza del Mar',
+            hours: 'Sat 09:00 – 24:00',
+            notes: 'Waterfront harbor dining right on Xantener Südsee with vegetarian pasta, salads, and hot drinks.'
+          }
+        ]
+      },
+      {
+        dayNumber: 9,
+        isoDate: '2027-01-03',
+        shortDate: '03.01',
+        weekday: 'Sun',
+        fullDateLabel: 'Sunday, 03.01.2027',
+        title: 'Rest Day in Düsseldorf',
+        region: 'Sunday Transit Schedule & Recharge',
+        type: 'rest',
+        durationBadge: 'Rest Day',
+        summary: 'Gentle Sunday recovery in Düsseldorf after Xanten before heading north to Münster on Monday.',
+        image: 'https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=1000&q=80',
+        travel: {
+          lines: 'No regional rail travel today',
+          duration: '0 min',
+          ticketNote: 'Valid on local Rheinbahn trams/buses if you visit a neighborhood café.',
+          holidayNote: 'Sunday regional timetable—ideal rest buffer between longer day trips.'
+        },
+        activities: [
+          {
+            name: 'Rest & Recovery Day',
+            detail: 'Give your feet a break, read together, or enjoy a short afternoon coffee walk in Düsseldorf.'
+          }
+        ],
+        dining: [
+          {
+            name: 'Cozy Local Café or Dinner at Home',
+            hours: 'Flexible Sunday hours',
+            notes: 'Keep dinner light and warm ahead of Monday’s full day in Münster.'
+          }
+        ]
+      },
+      {
+        dayNumber: 10,
+        isoDate: '2027-01-04',
+        shortDate: '04.01',
+        weekday: 'Mon',
+        fullDateLabel: 'Monday, 04.01.2027',
+        title: 'Aasee & Botanical Gardens',
+        region: 'Münster Lakeside Loop & University Gardens',
+        type: 'trip',
+        durationBadge: '~1h 50m transit',
+        summary: 'Scenic 5.5 km paved lakeside promenade around Aasee paired with Münster’s peaceful Botanical Garden.',
+        image: 'https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=1000&q=80',
+        travel: {
+          lines: 'Direct RE2 (Rhein-Haard-Express) or RE42 from Düsseldorf Hbf to Münster (Westf) Hbf',
+          duration: '~1h 45m – 1h 52m one way (zero transfers)',
+          ticketNote: '100% covered by your Deutschlandticket (NRW-Tarif).',
+          holidayNote: 'Regular Monday weekday service. Note: Mühlenhof & LWL-Naturkundemuseum close on Mondays, while Aasee & Botanischer Garten are open.'
+        },
+        activities: [
+          {
+            name: 'Aasee & Aasee-Rondell Perimeter Walk',
+            detail: 'Walk the ~5.5 km paved waterside promenade past Aasee-Rondell and the Giant Pool Balls sculptures.'
+          },
+          {
+            name: 'Botanischer Garten der Universität Münster',
+            detail: 'Located right behind Schloss Münster—enjoy quiet winter garden paths and warm greenhouses (open 09:00–16:00).'
+          },
+          {
+            name: 'Prinzipalmarkt Gabled Arcade Stroll',
+            detail: 'Walk beneath Münster’s historic stone arcades on your way back toward the station.'
+          }
+        ],
+        dining: [
+          {
+            name: 'Krawummel — different dining (Münster)',
+            hours: 'Mon 12:00 – 20:00',
+            notes: 'Creative vegetarian & vegan restaurant in Münster serving hearty daily bowls, stews, and homemade cakes.'
+          },
+          {
+            name: 'Peperoni Münster',
+            hours: 'Mon 12:00 – 22:00',
+            notes: 'Cozy neighborhood spot with vegetarian pastas, stone-baked pizzas, and seasonal salads.'
+          },
+          {
+            name: 'OLEA — Nazareth oriental Streetfood',
+            hours: 'Mon 12:00 – 20:00',
+            notes: 'Flavorful Levantine vegetarian platters, crispy falafel, baba ganoush, and warm pita.'
+          }
+        ]
+      },
+      {
+        dayNumber: 11,
+        isoDate: '2027-01-05',
+        shortDate: '05.01',
+        weekday: 'Tue',
+        fullDateLabel: 'Tuesday, 05.01.2027',
+        title: 'Eifel Rursee',
+        region: 'Marriage Anniversary · Upland Reservoir & Nationalpark Eifel',
+        type: 'anniversary',
+        isAnniversary: true,
+        durationBadge: '~1h 55m transit',
+        summary: 'Our Marriage Anniversary surrounded by misty forested Eifel slopes, tranquil reservoir waters, and sweeping ridge viewpoints.',
+        anniversaryNote: 'Happy Marriage Anniversary! Celebrating another year together beside the quiet winter waters and forested hills of Eifel Rursee.',
+        image: 'https://images.unsplash.com/photo-1508739773434-c26b3d09e071?auto=format&fit=crop&w=1000&q=80',
+        travel: {
+          lines: 'RE1 / RE9 to Düren → RB21 (Rurtalbahn) to Heimbach → Bus 231 / Bus 68 to Rurberg / Einruhr',
+          duration: '~1h 50m – 1h 58m one way (check exact Bus 231/68 connection in DB Navigator)',
+          ticketNote: '100% covered by your Deutschlandticket across VRR, VRS, and AVV.',
+          holidayNote: 'Regular Tuesday weekday bus & rail connections—check afternoon return bus times from Rurberg before starting your walk.'
+        },
+        activities: [
+          {
+            name: 'Eifel Rursee Shoreline & Überlauf Dam Walk',
+            detail: 'Walk hand in hand along the serene winter shoreline between Rurberg, Einruhr, and Überlauf Rursee framed by Nationalpark Eifel.'
+          },
+          {
+            name: 'Eifel-Blick "Schöne Aussicht" & Hirschley Viewpoint',
+            detail: 'Climb gently above the valley to take in panoramic views over the winding reservoir waters.'
+          },
+          {
+            name: 'Heilsteinbrunnen Einruhr & Upland Warmth Tip',
+            detail: 'Upland Eifel temperatures run 3–4°C colder than Düsseldorf—wear thermal layers, scarves, and sturdy grip boots.'
+          }
+        ],
+        dining: [
+          {
+            name: 'rurzeit — Restaurant am Rursee',
+            hours: 'Tue 07:00 – 20:30',
+            notes: 'Romantic lakeside dining overlooking the Rursee with warm Eifel hospitality, vegetarian seasonal mains, and celebratory drinks.'
+          },
+          {
+            name: 'K33 — Café & Bistro (Rurberg)',
+            hours: 'Tue 09:00 – 17:00',
+            notes: 'Cozy lakeside café-bistro right by the water for afternoon cake, hot chocolate, and warm vegetarian snacks.'
+          }
+        ]
+      },
+      {
+        dayNumber: 12,
+        isoDate: '2027-01-06',
+        shortDate: '06.01',
+        weekday: 'Wed',
+        fullDateLabel: 'Wednesday, 06.01.2027',
+        title: 'Rest Day in Düsseldorf',
+        region: 'Mid-Week Recovery',
+        type: 'rest',
+        durationBadge: 'Rest Day',
+        summary: 'Unhurried recovery day in Düsseldorf after our Eifel Rursee anniversary excursion.',
+        image: 'https://images.unsplash.com/photo-1513584684374-8bab748fbf90?auto=format&fit=crop&w=1000&q=80',
+        travel: {
+          lines: 'No regional rail travel — stay cozy in Düsseldorf',
+          duration: '0 min',
+          ticketNote: 'Deutschlandticket covers any short local tram ride.',
+          holidayNote: 'Note: Three Kings’ Day (Heilige Drei Könige) is a holiday in some southern states, while NRW runs a normal Wednesday.'
+        },
+        activities: [
+          {
+            name: 'Post-Anniversary Slow Morning',
+            detail: 'Look through photos from Eifel Rursee, enjoy a slow brunch, and rest your legs.'
+          }
+        ],
+        dining: [
+          {
+            name: 'Favorite Neighborhood Café or Cozy Home Meal',
+            hours: 'All day',
+            notes: 'Treat yourselves to warm pastries or a simple homemade vegetarian dinner.'
+          }
+        ]
+      },
+      {
+        dayNumber: 13,
+        isoDate: '2027-01-07',
+        shortDate: '07.01',
+        weekday: 'Thu',
+        fullDateLabel: 'Thursday, 07.01.2027',
+        title: 'Rest Day in Düsseldorf',
+        region: 'Relaxed City Day',
+        type: 'rest',
+        durationBadge: 'Rest Day',
+        summary: 'Easy-going city day in Düsseldorf—browse bookshops, warm cafés, or enjoy a quiet afternoon walk.',
+        image: 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1000&q=80',
+        travel: {
+          lines: 'Optional local Rheinbahn tram/U-Bahn within Düsseldorf',
+          duration: '0 min regional rail',
+          ticketNote: 'Included in your Deutschlandticket.',
+          holidayNote: 'Regular Thursday schedule.'
+        },
+        activities: [
+          {
+            name: 'Relaxed Düsseldorf Stroll',
+            detail: 'Take an unhurried walk through Altstadt, Carlsplatz market stalls, or along the Königsallee canal.'
+          }
+        ],
+        dining: [
+          {
+            name: 'Carlsplatz Market Snacks or Cozy Local Bistro',
+            hours: 'Daytime / Evening',
+            notes: 'Sample fresh vegetarian market treats or enjoy a quiet dinner near home.'
+          }
+        ]
+      },
+      {
+        dayNumber: 14,
+        isoDate: '2027-01-08',
+        shortDate: '08.01',
+        weekday: 'Fri',
+        fullDateLabel: 'Friday, 08.01.2027',
+        title: 'Rest Day in Düsseldorf',
+        region: 'Prep for Saturday Finale',
+        type: 'rest',
+        durationBadge: 'Rest Day',
+        summary: 'Rest and recharge ahead of Saturday’s Rhine & Moselle grand finale in Koblenz.',
+        image: 'https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1000&q=80',
+        travel: {
+          lines: 'No regional rail travel today',
+          duration: '0 min',
+          ticketNote: 'Confirm Saturday morning RE5 (RRX) departure times from Düsseldorf Hbf to Koblenz Hbf.',
+          holidayNote: 'Regular Friday schedule.'
+        },
+        activities: [
+          {
+            name: 'Evening Prep for Koblenz',
+            detail: 'Pack layers, camera, and a thermos so you are ready for an early departure along the Rhine on Saturday morning.'
+          }
+        ],
+        dining: [
+          {
+            name: 'Early, Restful Dinner in Düsseldorf',
+            hours: 'Evening',
+            notes: 'Keep Friday evening relaxed so you feel fresh for Saturday’s finale.'
+          }
+        ]
+      },
+      {
+        dayNumber: 15,
+        isoDate: '2027-01-09',
+        shortDate: '09.01',
+        weekday: 'Sat',
+        fullDateLabel: 'Saturday, 09.01.2027',
+        title: 'Koblenz',
+        region: 'Rhine & Moselle Finale — Deutsches Eck & Festung Ehrenbreitstein',
+        type: 'finale',
+        durationBadge: '~1h 50m transit',
+        summary: 'Grand finale where the Rhine and Moselle meet at Deutsches Eck, crowned by Festung Ehrenbreitstein and historic old town lanes.',
+        image: 'https://images.unsplash.com/photo-1527853787696-f7be74f2e39b?auto=format&fit=crop&w=1000&q=80',
+        travel: {
+          lines: 'Direct RE5 (RRX — Rhein-Express) from Düsseldorf Hbf to Koblenz Hbf',
+          duration: '~1h 46m – 1h 52m one way (zero transfers, scenic Rhine valley route)',
+          ticketNote: '100% covered by your Deutschlandticket (select RE5 RRX, avoid ICE/IC).',
+          holidayNote: 'Regular Saturday hourly RE5 service. Note: Schloss Stolzenfels is closed for winter; focus on Deutsches Eck & Ehrenbreitstein.'
+        },
+        activities: [
+          {
+            name: 'Deutsches Eck & Rhine–Moselle Confluence Promenade',
+            detail: 'Stand at the dramatic prow where the Moselle flows into the Rhine and stroll both river promenades.'
+          },
+          {
+            name: 'Festung Ehrenbreitstein (Open 11:00 – 16:00)',
+            detail: 'Take in sweeping panoramic views high above the Rhine valley and old town rooftops from the historic fortress.'
+          },
+          {
+            name: 'Basilika St. Kastor & Schängelbrunnen',
+            detail: 'Visit Romanesque Basilika St. Kastor (open 10:00–16:00) and wander Koblenz’s charming old town squares.'
+          }
+        ],
+        dining: [
+          {
+            name: 'Kraut&Rüben — Koblenz (Bowls · vegetarisch/vegan)',
+            hours: 'Check Sat hours / 11:00 – 16:00',
+            notes: 'Fresh, colorful vegetarian and vegan nourish bowls, warm toppings, and homemade dressings.'
+          },
+          {
+            name: 'Stadtflair — Koblenz',
+            hours: 'Sat 09:00 – 20:00+',
+            notes: 'Welcoming central café-restaurant offering vegetarian breakfast plates, warm lunch dishes, and cakes.'
+          },
+          {
+            name: 'Veganes Cigköfte Koblenz',
+            hours: 'Sat 11:30 – 21:00',
+            notes: '100% vegan spiced bulgur wraps, fresh mint, pomegranate glaze, and stuffed vine leaves.'
+          }
+        ]
+      }
+    ];
+
+    // DOM References
+    const leftRailList = document.getElementById('leftRailList');
+    const cardsColumn = document.getElementById('cardsColumn');
+    const detailModal = document.getElementById('detailModal');
+    const modalPanel = document.getElementById('modalPanel');
+    const modalContent = document.getElementById('modalContent');
+    const modalStepLabel = document.getElementById('modalStepLabel');
+    const modalPrevBtn = document.getElementById('modalPrevBtn');
+    const modalNextBtn = document.getElementById('modalNextBtn');
+    const closeModalBtn = document.getElementById('closeModalBtn');
+
+    let activeIndex = 0;
+    let modalDayIndex = 0;
+    let isProgrammaticScroll = false;
+    let programmaticTimer = null;
+
+    // Determine Today's Local ISO Date (YYYY-MM-DD)
+    function getLocalTodayIso() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      const d = String(now.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    const todayIso = getLocalTodayIso();
+    const todayMatchIndex = ITINERARY_DAYS.findIndex((d) => d.isoDate === todayIso);
+    const initialTargetIndex = todayMatchIndex !== -1 ? todayMatchIndex : 0;
+
+    /**
+     * Render Left Vertical Rail Buttons & Right Vertical Day Cards
+     */
+    function renderItinerary() {
+      leftRailList.innerHTML = '';
+      cardsColumn.innerHTML = '';
+
+      ITINERARY_DAYS.forEach((day, idx) => {
+        const isToday = day.isoDate === todayIso;
+        const isAnniv = Boolean(day.isAnniversary);
+
+        // 1. Left Rail Date Button (NO heart icon on 05.01 — subtle champagne/rose-gold glow only)
+        const railBtn = document.createElement('button');
+        railBtn.type = 'button';
+        railBtn.dataset.index = String(idx);
+        railBtn.className = `rail-btn ${isAnniv ? 'is-anniversary-btn' : ''} ${idx === initialTargetIndex ? 'is-active' : ''}`;
+        railBtn.innerHTML = `
+          <div class="text-[11px] sm:text-xs font-bold tracking-tight leading-tight">${day.shortDate}</div>
+          <div class="text-[9px] uppercase tracking-wider opacity-75 mt-0.5">${day.weekday}</div>
+        `;
+        railBtn.addEventListener('click', () => {
+          scrollToDayCard(idx);
+        });
+        leftRailList.appendChild(railBtn);
+
+        // 2. Right Vertical Day Card
+        const card = document.createElement('article');
+        card.id = `day-card-${idx}`;
+        card.dataset.index = String(idx);
+        card.className = `day-card ${isAnniv ? 'is-anniversary' : ''} ${idx === initialTargetIndex ? 'is-active' : ''}`;
+
+        const fallbackSrc = buildFallbackSvg(day.title, day.region, isAnniv);
+
+        let badgeHtml = '';
+        if (isAnniv) {
+          badgeHtml = `
+            <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-roseblush/25 text-roseblush border border-roseblush/50">
+              ♥ Marriage Anniversary
+            </span>
+          `;
+        } else if (day.type === 'rest') {
+          badgeHtml = `
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wider bg-white/10 text-white/75 border border-white/15">
+              Rest Day
+            </span>
+          `;
+        } else if (day.type === 'finale') {
+          badgeHtml = `
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-champagne/20 text-champagne border border-champagne/45">
+              Grand Finale
+            </span>
+          `;
+        } else {
+          badgeHtml = `
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wider bg-champagne/15 text-champagne border border-champagne/30">
+              ${day.durationBadge}
+            </span>
+          `;
+        }
+
+        const todayBadgeHtml = isToday
+          ? `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-widest bg-emerald-400/20 text-emerald-200 border border-emerald-400/50 shadow-sm">TODAY</span>`
+          : '';
+
+        card.innerHTML = `
+          ${isAnniv ? '<div class="anniversary-shimmer"></div>' : ''}
+          <div class="relative h-40 sm:h-48 w-full overflow-hidden bg-[#140d1e]">
+            <img
+              src="${day.image}"
+              alt="${day.title}"
+              loading="lazy"
+              onerror="this.onerror=null;this.src='${fallbackSrc}';"
+              class="card-hero-img w-full h-full object-cover object-center"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#181024] via-[#181024]/35 to-transparent"></div>
+
+            <!-- Top Pills -->
+            <div class="absolute top-3 left-3 right-3 flex flex-wrap items-center justify-between gap-1.5 z-10">
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-black/55 backdrop-blur-md text-champagne border border-white/15">
+                ${day.weekday}, ${day.shortDate}
+              </span>
+              <div class="flex items-center gap-1.5">
+                ${todayBadgeHtml}
+                ${badgeHtml}
+              </div>
+            </div>
+
+            <!-- Bottom Title Overlay -->
+            <div class="absolute bottom-2.5 left-3.5 right-3.5 z-10">
+              <p class="text-[11px] font-medium text-champagne/90 tracking-wide truncate">
+                ${day.region}
+              </p>
+              <h2 class="font-display italic font-bold text-2xl sm:text-[26px] text-white leading-tight">
+                ${day.title}
+              </h2>
+            </div>
+          </div>
+
+          <div class="p-3.5 sm:p-4 relative z-10">
+            <p class="text-xs sm:text-sm text-white/75 leading-relaxed line-clamp-2">
+              ${day.summary}
+            </p>
+            <div class="mt-3 pt-2.5 border-t border-white/10 flex items-center justify-between text-[11px]">
+              <span class="text-white/55 truncate pr-2">
+                ${day.type === 'rest' ? 'Düsseldorf · Slow Day' : `🚆 ${day.travel.lines.split('+')[0].trim()}`}
+              </span>
+              <span class="text-champagne font-semibold shrink-0">
+                Tap for details →
+              </span>
+            </div>
+          </div>
+        `;
+
+        card.addEventListener('click', () => {
+          setActiveDay(idx, false);
+          openDayModal(idx);
+        });
+
+        cardsColumn.appendChild(card);
+      });
+    }
+
+    /**
+     * Highlights the active card and corresponding left-rail button
+     */
+    function setActiveDay(idx, keepRailVisible = true) {
+      if (idx < 0 || idx >= ITINERARY_DAYS.length) return;
+      activeIndex = idx;
+
+      const allCards = cardsColumn.querySelectorAll('.day-card');
+      allCards.forEach((c, i) => {
+        c.classList.toggle('is-active', i === idx);
+      });
+
+      const allBtns = leftRailList.querySelectorAll('.rail-btn');
+      allBtns.forEach((b, i) => {
+        b.classList.toggle('is-active', i === idx);
+      });
+
+      if (keepRailVisible && allBtns[idx]) {
+        allBtns[idx].scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    }
+
+    /**
+     * Smoothly scrolls card `idx` into the vertical center of the viewport
+     */
+    function scrollToDayCard(idx, instant = false) {
+      const targetCard = document.getElementById(`day-card-${idx}`);
+      if (!targetCard) return;
+
+      isProgrammaticScroll = true;
+      clearTimeout(programmaticTimer);
+      setActiveDay(idx, true);
+
+      const rect = targetCard.getBoundingClientRect();
+      const cardCenterY = window.scrollY + rect.top + rect.height / 2;
+      const desiredScrollY = Math.max(0, cardCenterY - window.innerHeight / 2);
+
+      window.scrollTo({
+        top: desiredScrollY,
+        behavior: instant ? 'auto' : 'smooth',
+      });
+
+      programmaticTimer = setTimeout(() => {
+        isProgrammaticScroll = false;
+      }, instant ? 80 : 650);
+    }
+
+    /**
+     * Detects which card is closest to the vertical center of the viewport during native scroll
+     */
+    let scrollTicking = false;
+    window.addEventListener(
+      'scroll',
+      () => {
+        if (isProgrammaticScroll || scrollTicking) return;
+        scrollTicking = true;
+
+        window.requestAnimationFrame(() => {
+          const viewportCenter = window.innerHeight * 0.48;
+          const allCards = cardsColumn.querySelectorAll('.day-card');
+          let closestIdx = activeIndex;
+          let minDist = Infinity;
+
+          allCards.forEach((card, i) => {
+            const rect = card.getBoundingClientRect();
+            const cardCenter = rect.top + rect.height / 2;
+            const dist = Math.abs(cardCenter - viewportCenter);
+            if (dist < minDist) {
+              minDist = dist;
+              closestIdx = i;
+            }
+          });
+
+          if (closestIdx !== activeIndex) {
+            setActiveDay(closestIdx, true);
+          }
+          scrollTicking = false;
+        });
+      },
+      { passive: true }
+    );
+
+    /**
+     * Opens the bottom-sheet detail modal for `index`
+     */
+    function openDayModal(index) {
+      modalDayIndex = Math.max(0, Math.min(ITINERARY_DAYS.length - 1, index));
+      const day = ITINERARY_DAYS[modalDayIndex];
+      const isToday = day.isoDate === todayIso;
+      const isAnniv = Boolean(day.isAnniversary);
+      const fallbackSrc = buildFallbackSvg(day.title, day.region, isAnniv);
+
+      modalStepLabel.textContent = `Day ${day.dayNumber} of ${ITINERARY_DAYS.length}`;
+
+      modalPrevBtn.disabled = modalDayIndex === 0;
+      modalPrevBtn.classList.toggle('opacity-40', modalDayIndex === 0);
+      modalPrevBtn.classList.toggle('pointer-events-none', modalDayIndex === 0);
+
+      modalNextBtn.disabled = modalDayIndex === ITINERARY_DAYS.length - 1;
+      modalNextBtn.classList.toggle('opacity-40', modalDayIndex === ITINERARY_DAYS.length - 1);
+      modalNextBtn.classList.toggle('pointer-events-none', modalDayIndex === ITINERARY_DAYS.length - 1);
+
+      const anniversaryBanner = isAnniv
+        ? `
+          <div class="stagger-item stagger-1 mb-4 p-4 rounded-2xl bg-gradient-to-r from-roseblush/20 via-champagne/15 to-roseblush/20 border border-roseblush/50 shadow-lg">
+            <div class="flex items-center gap-2 text-roseblush font-bold text-xs uppercase tracking-widest mb-1">
+              <span>♥</span>
+              <span>05.01.2027 · Marriage Anniversary</span>
+            </div>
+            <p class="font-display italic text-lg sm:text-xl text-champagne leading-snug">
+              “${day.anniversaryNote}”
+            </p>
+          </div>
+        `
+        : '';
+
+      const activitiesHtml = day.activities
+        .map(
+          (act) => `
+          <li class="p-3 rounded-xl bg-white/[0.04] border border-white/10">
+            <div class="font-semibold text-xs sm:text-sm text-champagne">${act.name}</div>
+            <p class="text-xs text-white/75 mt-1 leading-relaxed">${act.detail}</p>
+          </li>
+        `
+        )
+        .join('');
+
+      const diningHtml = day.dining
+        .map(
+          (spot) => `
+          <li class="p-3 rounded-xl bg-white/[0.04] border border-white/10">
+            <div class="flex flex-wrap items-center justify-between gap-1">
+              <span class="font-semibold text-xs sm:text-sm text-emerald-200">${spot.name}</span>
+              <span class="text-[10px] font-medium px-2 py-0.5 rounded-full bg-emerald-400/15 text-emerald-200 border border-emerald-400/30">
+                ${spot.hours}
+              </span>
+            </div>
+            <p class="text-xs text-white/75 mt-1.5 leading-relaxed">${spot.notes}</p>
+          </li>
+        `
+        )
+        .join('');
+
+      modalContent.innerHTML = `
+        <!-- Hero Image -->
+        <div class="relative h-52 sm:h-64 w-full overflow-hidden bg-[#1b1229]">
+          <img
+            src="${day.image}"
+            alt="${day.title}"
+            onerror="this.onerror=null;this.src='${fallbackSrc}';"
+            class="w-full h-full object-cover object-center"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-[#140d1e] via-[#140d1e]/40 to-transparent"></div>
+          <div class="absolute bottom-3 left-4 right-4">
+            <div class="flex flex-wrap items-center gap-2 mb-1">
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-black/60 text-champagne border border-champagne/30">
+                ${day.fullDateLabel}
+              </span>
+              ${
+                isToday
+                  ? '<span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-emerald-400/25 text-emerald-200 border border-emerald-400/50">TODAY</span>'
+                  : ''
+              }
+            </div>
+            <h2 id="modalTitle" class="font-display italic font-bold text-3xl sm:text-4xl text-white leading-tight">
+              ${day.title}
+            </h2>
+            <p class="text-xs sm:text-sm text-champagne/90 mt-0.5">${day.region}</p>
+          </div>
+        </div>
+
+        <!-- Structured Sections -->
+        <div class="p-4 sm:p-6 space-y-5">
+          ${anniversaryBanner}
+
+          <!-- 1. Travel Guidelines -->
+          <section class="stagger-item stagger-2 rounded-2xl bg-white/[0.03] border border-champagne/25 p-4">
+            <h3 class="text-xs font-bold uppercase tracking-widest text-champagne mb-2.5 flex items-center gap-2">
+              <span>🚆</span>
+              <span>Deutschlandticket Travel Guide</span>
+            </h3>
+            <div class="space-y-2 text-xs sm:text-sm text-white/85">
+              <p><span class="text-white/55 font-medium">Route:</span> ${day.travel.lines}</p>
+              <p><span class="text-white/55 font-medium">Travel Time:</span> ${day.travel.duration}</p>
+              <p><span class="text-white/55 font-medium">Ticket:</span> ${day.travel.ticketNote}</p>
+              <div class="mt-2 p-2.5 rounded-xl bg-champagne/10 border border-champagne/25 text-xs text-champagne/95 leading-relaxed">
+                <strong>Holiday & Timetable Note:</strong> ${day.travel.holidayNote}
+              </div>
+            </div>
+          </section>
+
+          <!-- 2. Winter Walks & Activities -->
+          <section class="stagger-item stagger-3">
+            <h3 class="text-xs font-bold uppercase tracking-widest text-roseblush mb-2.5 flex items-center gap-2">
+              <span>🥾</span>
+              <span>Winter Walks & Activities</span>
+            </h3>
+            <ul class="space-y-2.5">
+              ${activitiesHtml}
+            </ul>
+          </section>
+
+          <!-- 3. Vegetarian Dining Options -->
+          <section class="stagger-item stagger-4 pb-4">
+            <h3 class="text-xs font-bold uppercase tracking-widest text-emerald-300 mb-2.5 flex items-center gap-2">
+              <span>🌿</span>
+              <span>Vegetarian Dining Options</span>
+            </h3>
+            <ul class="space-y-2.5">
+              ${diningHtml}
+            </ul>
+          </section>
+        </div>
+      `;
+
+      modalPanel.scrollTop = 0;
+      detailModal.classList.add('is-visible');
+      requestAnimationFrame(() => {
+        detailModal.classList.add('is-open');
+      });
+    }
+
+    /**
+     * Closes the bottom-sheet detail modal and guarantees page scrolling remains unlocked
+     */
+    function closeDayModal() {
+      detailModal.classList.remove('is-open');
+      setTimeout(() => {
+        detailModal.classList.remove('is-visible');
+      }, 280);
+    }
+
+    // Modal Navigation Controls
+    modalPrevBtn.addEventListener('click', () => {
+      if (modalDayIndex > 0) {
+        const prev = modalDayIndex - 1;
+        scrollToDayCard(prev, true);
+        openDayModal(prev);
+      }
+    });
+
+    modalNextBtn.addEventListener('click', () => {
+      if (modalDayIndex < ITINERARY_DAYS.length - 1) {
+        const next = modalDayIndex + 1;
+        scrollToDayCard(next, true);
+        openDayModal(next);
+      }
+    });
+
+    closeModalBtn.addEventListener('click', closeDayModal);
+
+    detailModal.addEventListener('click', (e) => {
+      if (e.target === detailModal) {
+        closeDayModal();
+      }
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && detailModal.classList.contains('is-visible')) {
+        closeDayModal();
+      }
+    });
+
+    /**
+     * Gentle Ambient Winter Starlight & Snowflakes Canvas
+     */
+    function initAmbientCanvas() {
+      const canvas = document.getElementById('ambientCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let width = (canvas.width = window.innerWidth);
+      let height = (canvas.height = window.innerHeight);
+
+      window.addEventListener('resize', () => {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      });
+
+      const particles = Array.from({ length: 44 }, (_, i) => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        r: Math.random() * 1.9 + 0.6,
+        vy: Math.random() * 0.35 + 0.12,
+        vx: (Math.random() - 0.5) * 0.22,
+        warm: i % 3 === 0,
+        alpha: Math.random() * 0.45 + 0.15,
+      }));
+
+      function draw() {
+        ctx.clearRect(0, 0, width, height);
+        for (const p of particles) {
+          p.y += p.vy;
+          p.x += p.vx;
+          if (p.y > height + 8) {
+            p.y = -8;
+            p.x = Math.random() * width;
+          }
+          if (p.x > width + 8) p.x = -8;
+          if (p.x < -8) p.x = width + 8;
+
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = p.warm
+            ? `rgba(243, 207, 160, ${p.alpha})`
+            : `rgba(255, 245, 250, ${p.alpha * 0.85})`;
+          ctx.fill();
+        }
+        requestAnimationFrame(draw);
+      }
+
+      requestAnimationFrame(draw);
+    }
+
+    // Initialize Application on Load
+    window.addEventListener('DOMContentLoaded', () => {
+      renderItinerary();
+      initAmbientCanvas();
+      // Center Today's card (if within 26.12.2026–09.01.2027) or default to 26.12
+      requestAnimationFrame(() => {
+        scrollToDayCard(initialTargetIndex, true);
+      });
+    });
+  </script>
+</body>
+</html>
